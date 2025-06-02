@@ -1,20 +1,37 @@
-body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: var(--background) var(--backgroundposition)/var(--backgroundsize) no-repeat fixed;
-    z-index: -1;
-    pointer-events: none;
-  }
+:root {
+  --backgroundposition: center center;
+  --backgroundsize: cover;
+  --backgroundblur: 0;
+}
 
-  .app-2CXKsg,
-  .bg-1QIAus,
-  .layers-3iHuyZ,
-  .base-2jDfDU {
-    background: transparent !important;
-    position: relative;
-    z-index: 0;
-  }
+body:has(#app-mount)::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--background) var(--backgroundposition)/var(--backgroundsize) no-repeat fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body:has(#app-mount)::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  backdrop-filter: blur(calc(1px * var(--backgroundblur)));
+  z-index: -1;
+  pointer-events: none;
+}
+
+#app-mount,
+.app-2CXKsg,
+.bg-1QIAus,
+.layers-3iHuyZ,
+.base-2jDfDU {
+  background: transparent !important;
+}
