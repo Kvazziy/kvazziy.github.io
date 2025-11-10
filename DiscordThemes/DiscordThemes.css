@@ -1,59 +1,90 @@
-:root {
-  --background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
-                url(https://ekvandayk.github.io/Discord_Themes/Background/5.jpg);
-  --backgroundposition: center;
-  --backgroundsize: cover;
-  --backgroundblur: 0;
-  --transparencycolor: 0,0,0;
-  --transparencyalpha: 0.15;
+body:has(#app-mount)::before,
+body:has(#app-mount)::after {
+	content: "";
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	pointer-events: none;
+	z-index: -1;
 }
-
-/* обнулить серые панели */
-html, body,
-#app-mount,
-#app-mount > div,
-#app-mount :is([class^="app_"], [class^="bg_"], [class^="layer_"], [class^="container_"]) {
-  background: transparent !important;
+body:has(#app-mount)::before {
+	background: var(--background_v) var(--backgroundposition_v)/var(--backgroundsize_v);
 }
-
-/* основной фон */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: var(--background) var(--backgroundposition)/var(--backgroundsize);
-  z-index: -1;
-  pointer-events: none;
+body:has(#app-mount)::after {
+	backdrop-filter: blur(var(--backgroundblur_v));
 }
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  backdrop-filter: blur(calc(1px * var(--backgroundblur)));
-  background-color: rgba(var(--transparencycolor), var(--transparencyalpha));
-  z-index: -1;
-  pointer-events: none;
+.layer__960e4 {
+	z-index: 1000;
 }
-
-/* модалки/оверлеи (опционально) */
-[class*="backdrop"], [class*="uploadArea"] {
-  background: transparent !important;
+.container_a2f514::before,
+.layer__960e4 ~ .layer__960e4::before,
+.root__5c9fc::before,
+.container_a2f514::after,
+.layer__960e4 ~ .layer__960e4::after,
+.root__5c9fc::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	pointer-events: none;
+	z-index: -1;
 }
-[class*="backdrop"]::before,
-[class*="uploadArea"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--background) var(--backgroundposition)/var(--backgroundsize);
-  background-attachment: fixed;
-  z-index: -2;
+.container_a2f514::before,
+.layer__960e4 ~ .layer__960e4::before,
+.root__5c9fc::before {
+	background: var(--background_v) var(--backgroundposition_v)/var(--backgroundsize_v);
+	background-attachment: fixed;
 }
-[class*="backdrop"]::after,
-[class*="uploadArea"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: rgba(var(--transparencycolor), var(--transparencyalpha));
-  backdrop-filter: blur(calc(1px * var(--backgroundblur)));
-  z-index: -1;
+.container_a2f514::after,
+.layer__960e4 ~ .layer__960e4::after,
+.root__5c9fc::after {
+	background-color: rgba(var(--transparencycolor_v), var(--transparencyalpha_v));
+	backdrop-filter: blur(var(--backgroundblur_v));
+}
+.root__9c3be {
+	box-shadow: none !important;
+}
+.root__9c3be::before, .root__9c3be::after {
+	display: none !important;
+}
+.uploadArea_dbca3c,
+.backdrop__7b2e0,
+.backdrop__1a911 {
+	background: transparent !important;
+	opacity: 1 !important;
+	animation: none !important;
+	backdrop-filter: unset !important;
+}
+.uploadArea_dbca3c::before,
+.backdrop__7b2e0::before,
+.backdrop__1a911::before,
+.uploadArea_dbca3c::after,
+.backdrop__7b2e0::after,
+.backdrop__1a911::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	pointer-events: none;
+	z-index: -2;
+}
+.uploadArea_dbca3c::before,
+.backdrop__7b2e0::before,
+.backdrop__1a911::before {
+	background: var(--backdrop_v) var(--backdropposition_v)/var(--backdropsize_v);
+	background-attachment: fixed;
+}
+.uploadArea_dbca3c::after,
+.backdrop__7b2e0::after,
+.backdrop__1a911::after {
+	backdrop-filter: blur(var(--backdropblur_v));
+}
+.withLayer__29ace {
+	z-index: -1;
 }
