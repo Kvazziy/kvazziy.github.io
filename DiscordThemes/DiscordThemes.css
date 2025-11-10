@@ -1,37 +1,59 @@
 :root {
-  --backgroundposition: center center;
+  --background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
+                url(https://ekvandayk.github.io/Discord_Themes/Background/5.jpg);
+  --backgroundposition: center;
   --backgroundsize: cover;
   --backgroundblur: 0;
+  --transparencycolor: 0,0,0;
+  --transparencyalpha: 0.15;
 }
 
-body:has(#app-mount)::before {
+/* обнулить серые панели */
+html, body,
+#app-mount,
+#app-mount > div,
+#app-mount :is([class^="app_"], [class^="bg_"], [class^="layer_"], [class^="container_"]) {
+  background: transparent !important;
+}
+
+/* основной фон */
+body::before {
   content: "";
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--background) var(--backgroundposition)/var(--backgroundsize) no-repeat fixed;
+  inset: 0;
+  background: var(--background) var(--backgroundposition)/var(--backgroundsize);
+  z-index: -1;
+  pointer-events: none;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(calc(1px * var(--backgroundblur)));
+  background-color: rgba(var(--transparencycolor), var(--transparencyalpha));
   z-index: -1;
   pointer-events: none;
 }
 
-body:has(#app-mount)::after {
+/* модалки/оверлеи (опционально) */
+[class*="backdrop"], [class*="uploadArea"] {
+  background: transparent !important;
+}
+[class*="backdrop"]::before,
+[class*="uploadArea"]::before {
   content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: absolute;
+  inset: 0;
+  background: var(--background) var(--backgroundposition)/var(--backgroundsize);
+  background-attachment: fixed;
+  z-index: -2;
+}
+[class*="backdrop"]::after,
+[class*="uploadArea"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(var(--transparencycolor), var(--transparencyalpha));
   backdrop-filter: blur(calc(1px * var(--backgroundblur)));
   z-index: -1;
-  pointer-events: none;
-}
-
-#app-mount,
-.app-2CXKsg,
-.bg-1QIAus,
-.layers-3iHuyZ,
-.base-2jDfDU {
-  background: transparent !important;
 }
